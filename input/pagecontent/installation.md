@@ -76,7 +76,7 @@ In `.env` mindestens setzen:
 | Variable | Beispiel | Beschreibung |
 |----------|----------|--------------|
 | `LOINC_PATH` | `/Users/me/terminologies/Loinc_2.83` | entpackte LOINC-Distribution |
-| `TERMINOLOGY_MCP_VERSION` | `latest` oder `1.1.4-local` | Image-Tag von terminology-mcp |
+| `TERMINOLOGY_MCP_VERSION` | `latest` oder `1.2.0-local` | Image-Tag von terminology-mcp |
 | `SNOWSTORM_IMAGE_TAG` | `v1.2.0` | lokales Snowstorm-Image |
 | `CERT_PASSPHRASE` | teamintern | nur mit Zertifikat |
 
@@ -106,11 +106,11 @@ Variante B lokal bauen, ohne GHCR-Zugang. Die Build-Stufe für LOINC-Daten wird 
 cd ~/code/helper/terminology-mcp
 mkdir -p /tmp/loinc-ctx/loinc
 docker buildx build -f docker/Terminology-MCP.Dockerfile \
-  -t ghcr.io/bih-cei/terminology-mcp/terminology-mcp:1.1.4-local \
+  -t ghcr.io/bih-cei/terminology-mcp/terminology-mcp:1.2.0-local \
   --build-context loinc-data=/tmp/loinc-ctx --load .
 ```
 
-Dann in `.env` `TERMINOLOGY_MCP_VERSION=1.1.4-local` eintragen. Bridge und decision-mcp baut Compose beim ersten Start selbst aus `src/mcp_bridge` und `src/decision_mcp`.
+Dann in `.env` `TERMINOLOGY_MCP_VERSION=1.2.0-local` eintragen. Bridge und decision-mcp baut Compose beim ersten Start selbst aus `src/mcp_bridge` und `src/decision_mcp`.
 
 ### Schritt 4: Terminologie-Stack starten
 
